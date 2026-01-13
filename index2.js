@@ -38,9 +38,9 @@ app.post('/signin', async (req,res)=>{
 
 const auth = (req,res,next)=>{
     const token = req.headers.authorization;
-    const check = JWT.verify(token , JWT_SECRET);
+    const decodedData = JWT.verify(token , JWT_SECRET);
     if(check){
-        req.user = check;
+        req.user = decodedData;
         next();
     }else{
         res.status(401).json("Unauthoirzed access");
