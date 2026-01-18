@@ -7,6 +7,11 @@ const JWT_SECRET = "sifti_random_secret_key_123";
 
 const users = [];
 
+app.get("/" , (req,res)=>{
+    res.sendFile(__dirname + "/public/index.html");
+
+})
+
 app.post('/signup' , async (req,res)=>{
     const username = req.body.username;
     const password = await bcrypt.hash(req.body.password , 10);
@@ -35,11 +40,10 @@ app.post('/signin', async (req,res)=>{
     }
 
 });  
-
 const auth = (req,res,next)=>{
     const token = req.headers.authorization;
     const decodedData = JWT.verify(token , JWT_SECRET);
-    if(check){
+    if(decodedData){
         req.user = decodedData;
         next();
     }else{
